@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Microsoft Word lock / temp files
+~$*.docx
+~$*.doc
+
+# Editor and backup files
+*~
+*.swp
+*.swo
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# Local / IDE
+.idea/
+.vscode/
+*.code-workspace.bak

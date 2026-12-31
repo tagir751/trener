@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный интеллектуальный тренер — внутренний хаб Тагира</title>
+  <meta name="description" content="Визуальный хаб проекта «Личный интеллектуальный тренер»: миссия, методика, наука, рынок, пилот и пульт запуска.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #FAF8F5;
+      --white: #FFFFFF;
+      --stone: #F3EFE8;
+      --charcoal: #1C1917;
+      --muted: #57534E;
+      --teal: #0F766E;
+      --teal-soft: #CCFBF1;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --border: #E7E2D8;
+      --danger: #9F1239;
+      --danger-soft: #FFE4E6;
+      --shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--teal); }
+    h1, h2, h3, h4 { font-family: Lora, Georgia, serif; line-height: 1.25; margin: 0 0 0.5em; }
+    h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    h3 { font-size: 1.2rem; }
+    p { margin: 0 0 0.9em; }
+    .muted { color: var(--muted); }
+    .wrap { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+
+    .skip {
+      position: absolute; left: -999px; top: 8px;
+    }
+    .skip:focus { left: 12px; background: var(--white); padding: 8px 12px; z-index: 100; }
+
+    header.top {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 64px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--charcoal); font-weight: 700;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal), #134E4A);
+      color: white; display: grid; place-items: center; font-size: 13px;
+    }
+    .nav-links {
+      display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600;
+      padding: 7px 10px; border-radius: 999px;
+    }
+    .nav-links a:hover, .nav-links a:focus { background: var(--stone); color: var(--charcoal); }
+    .menu-btn {
+      display: none; border: 1px solid var(--border); background: var(--white);
+      border-radius: 10px; padding: 8px 10px; font: inherit;
+    }
+
+    section { padding: 72px 0; scroll-margin-top: 84px; }
+    #top { scroll-margin-top: 84px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--teal); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 68ch; }
+
+    .hero {
+      padding: 36px 0 24px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: center;
+    }
+    .hero-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 24px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .hero-card img { width: 100%; height: auto; }
+    .quote {
+      margin-top: 18px; padding: 18px 20px;
+      background: var(--stone); border-left: 4px solid var(--amber);
+      border-radius: 0 14px 14px 0; font-family: Lora, Georgia, serif;
+      font-size: 1.15rem; font-style: italic;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--teal-soft); color: #115E59;
+      border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700;
+    }
+    .badge.amber { background: var(--amber-soft); color: #92400E; }
+    .badge.rose { background: var(--danger-soft); color: var(--danger); }
+    .badge.stone { background: var(--stone); color: var(--muted); }
+
+    .grid-3, .grid-2, .grid-4, .grid-5, .grid-6 {
+      display: grid; gap: 16px;
+    }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-5 { grid-template-columns: repeat(5, 1fr); }
+    .grid-6 { grid-template-columns: repeat(6, 1fr); }
+
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    .card.stone { background: var(--stone); }
+    .card h3 { margin-bottom: 8px; }
+    .icon-dot {
+      width: 36px; height: 36px; border-radius: 12px;
+      display: grid; place-items: center; font-weight: 700;
+      background: var(--teal-soft); color: var(--teal); margin-bottom: 10px;
+    }
+    .not-card .icon-dot { background: var(--danger-soft); color: var(--danger); }
+
+    .diagram {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 24px; padding: 18px; box-shadow: var(--shadow);
+    }
+    .diagram svg { width: 100%; height: auto; }
+
+    .split {
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 28px; align-items: start;
+    }
+    .framed {
+      border-radius: 22px; overflow: hidden; border: 1px solid var(--border);
+      box-shadow: var(--shadow); background: var(--white);
+    }
+    .caption { font-size: 13px; color: var(--muted); padding: 10px 14px 14px; }
+
+    .steps {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 18px 0;
+    }
+    .step-btn, .tab, .week-btn, .mode-btn {
+      border: 1px solid var(--border); background: var(--white); color: var(--charcoal);
+      border-radius: 14px; padding: 10px 8px; cursor: pointer; font: inherit;
+      text-align: left;
+    }
+    .step-btn { text-align: center; min-height: 72px; font-size: 13px; font-weight: 600; }
+    .week-btn strong { display: block; font-size: 12px; color: var(--teal); }
+    .step-btn[aria-selected="true"],
+    .tab[aria-selected="true"],
+    .week-btn[aria-selected="true"],
+    .mode-btn[aria-selected="true"] {
+      border-color: var(--teal); background: #F0FDFA; box-shadow: inset 0 0 0 1px var(--teal);
+    }
+    .panel {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    }
+    .panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .mini {
+      background: var(--stone); border-radius: 12px; padding: 12px 14px;
+    }
+    .mini h4 { font-family: Inter, sans-serif; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+
+    .modes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 12px 0; }
+    .mode-btn { text-align: center; font-size: 13px; font-weight: 600; min-height: 64px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .tab { border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 600; }
+
+    .analog {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 12px;
+    }
+    .analog-card { display: none; }
+    .analog-card.show { display: block; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+    .price { font-weight: 700; color: var(--teal); }
+
+    .ladder-note {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;
+    }
+
+    .weeks {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 16px 0;
+    }
+    .week-btn { text-align: center; min-height: 72px; font-size: 13px; }
+
+    .check-list { display: grid; gap: 10px; }
+    .check-item {
+      display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start;
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+    }
+    .check-item input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal); }
+    .check-item.done { background: #F0FDFA; }
+    .progress {
+      height: 10px; background: var(--stone); border-radius: 999px; overflow: hidden; margin: 8px 0 16px;
+    }
+    .progress > span { display: block; height: 100%; width: 0; background: var(--teal); }
+
+    .docs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .doc-link {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    }
+    .doc-link:hover { border-color: var(--teal); }
+    .doc-link strong { display: block; margin-bottom: 4px; }
+    .doc-link span { color: var(--muted); font-size: 13px; }
+
+    .callout {
+      border-radius: 16px; padding: 16px 18px; border: 1px solid var(--border);
+    }
+    .callout.teal { background: #F0FDFA; border-color: #99F6E4; }
+    .callout.amber { background: #FFFBEB; border-color: #FDE68A; }
+    .callout.rose { background: #FFF1F2; border-color: #FECDD3; }
+
+    footer {
+      padding: 36px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .split, .grid-3, .grid-4, .grid-5, .grid-6, .ladder-note, .analog, .docs, .panel-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 { grid-template-columns: 1fr; }
+      .steps, .modes, .weeks { grid-template-columns: repeat(2, 1fr); }
+      .menu-btn { display: inline-flex; }
+      .nav-links { display: none; grid-column: 1 / -1; }
+      .nav-links.open { display: flex; padding: 4px 0 12px; }
+      .nav {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 8px 12px;
+      }
+      .brand { min-width: 0; }
+      .brand span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      section, #top { scroll-margin-top: 120px; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 52px 0; }
+      .steps, .modes, .weeks { grid-template-columns: 1fr 1fr; }
+    }
+    @media print {
+      header.top, .menu-btn, .skip { display: none !important; }
+      body { background: white; }
+      .card, .panel, .diagram, .framed { box-shadow: none; }
+      a { color: inherit; text-decoration: none; }
+      .analog-card { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">ЛИТ</span>
+        <span>Личный интеллектуальный тренер</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Меню</button>
+      <nav class="nav-links" id="nav-links" aria-label="Разделы хаба">
+        <a href="#essence">Суть</a>
+        <a href="#method">Методика</a>
+        <a href="#science">Наука</a>
+        <a href="#market">Рынок</a>
+        <a href="#pilot">Пилот</a>
+        <a href="#console">Пульт</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Внутренний хаб · версия 0.2 · 31 декабря 2026</div>
+          <h1>Чтобы в 75 лет ум оставался живым и любопытным</h1>
+          <p class="lead">Это сайт для Тагира Ишкулова: вся картина проекта на одном экране. Позже появится отдельная страница для клиентов. Сейчас задача другая — понять принцип, границы, продажу и следующий шаг без чтения восьми длинных документов.</p>
+          <div class="quote">«Посмотри, что сейчас происходит. Как интересно. Давай разберёмся».</div>
+          <div class="badge-row">
+            <span class="badge">Для автора, не для рекламы</span>
+            <span class="badge amber">Гипотезы помечены честно</span>
+            <span class="badge stone">Пилот ещё не проведён</span>
+          </div>
+        </div>
+        <figure class="hero-card">
+          <img src="assets/hero-curiosity.jpg" alt="Человек в зрелом возрасте с живым любопытством рассматривает карту идей" width="1280" height="720">
+        </figure>
+      </div>
+    </section>
+
+    <section id="essence">
+      <div class="wrap">
+        <div class="kicker">Суть за 30 секунд</div>
+        <h2>Три уровня, которые нельзя смешивать</h2>
+        <p class="lead">Миссия отвечает «зачем профессия существует». Продукт отвечает «что человек делает каждую неделю». Вход на рынок отвечает «с какой сегодняшней боли человек готов начать». Если перепутать эти уровни, проект легко превращается в курс по ИИ, бизнес-консалтинг или обещание «сохранить мозг».</p>
+
+        <div class="diagram" style="margin: 24px 0;">
+          <svg viewBox="0 0 980 280" role="img" aria-label="Схема трёх уровней стратегии: миссия, продукт, вход на рынок">
+            <rect x="20" y="40" width="280" height="200" rx="20" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+            <text x="160" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#0F766E" font-weight="700">УРОВЕНЬ 1</text>
+            <text x="160" y="112" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="26" fill="#1C1917">Миссия</text>
+            <text x="160" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#57534E">Интеллектуальная</text>
+            <text x="160" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#57534E">современность и живость</text>
+            <text x="160" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#57534E">ума всю жизнь</text>
+
+            <path d="M310 140 H350" stroke="#D97706" stroke-width="3"/>
+            <polygon points="350,132 366,140 350,148" fill="#D97706"/>
+
+            <rect x="370" y="40" width="280" height="200" rx="20" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+            <text x="510" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#0F766E" font-weight="700">УРОВЕНЬ 2</text>
+            <text x="510" y="112" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="26" fill="#1C1917">Продукт</text>
+            <text x="510" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#57534E">Личная практика:</text>
+            <text x="510" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#57534E">тренер + человек + ИИ</text>
+            <text x="510" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#57534E">и свои артефакты</text>
+
+            <path d="M660 140 H700" stroke="#D97706" stroke-width="3"/>
+            <polygon points="700,132 716,140 700,148" fill="#D97706"/>
+
+            <rect x="720" y="40" width="240" height="200" rx="20" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+            <text x="840" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#D97706" font-weight="700">УРОВЕНЬ 3</text>
+            <text x="840" y="112" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="26" fill="#1C1917">Вход</text>
+            <text x="840" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#57534E">Сегодняшняя нужда:</text>
+            <text x="840" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#57534E">разобраться в новом</text>
+            <text x="840" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#57534E">с ритмом и партнёром</text>
+          </svg>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-dot">1</div>
+            <h3>Миссия</h3>
+            <p>Помогать взрослому человеку не выпадать из меняющегося мира, регулярно выходить за привычные модели и сохранять радость исследования.</p>
+            <p class="muted">Нельзя подменять миссию карьерой, должностью или медициной.</p>
+          </article>
+          <article class="card">
+            <div class="icon-dot">2</div>
+            <h3>Продукт</h3>
+            <p>Персональная сопровождаемая практика: человек входит в незнакомую тему, сначала думает сам, потом работает с тренером и ИИ и оставляет свой результат.</p>
+            <p class="muted">Это не лекция, не головоломки и не обучение промптам.</p>
+          </article>
+          <article class="card">
+            <div class="icon-dot">3</div>
+            <h3>Вход на рынок</h3>
+            <p>Человек платит не за «интеллектуальное долголетие в 75», а за сегодняшнее трение: темы копятся, шаблоны устарели, ИИ даёт гладкий ответ без понимания.</p>
+            <p class="muted">Предприниматели могут быть первым сегментом. Профессия от этого не становится консалтингом.</p>
+          </article>
+        </div>
+
+        <h3 style="margin-top: 36px;">Что это не такое</h3>
+        <div class="grid-3">
+          <article class="card not-card"><div class="icon-dot">×</div><h3>Не медицина</h3><p>Тренер не ставит диагнозы, не лечит память и не обещает профилактику деменции.</p></article>
+          <article class="card not-card"><div class="icon-dot">×</div><h3>Не IQ-тренажёр</h3><p>Мы не тренируем скорость нажатия кнопок и не выдаём баллы интеллекта.</p></article>
+          <article class="card not-card"><div class="icon-dot">×</div><h3>Не курс по ИИ</h3><p>Сначала интерес и своя версия человека. ИИ подключается позже и в выбранной роли.</p></article>
+          <article class="card not-card"><div class="icon-dot">×</div><h3>Не бизнес-консалтинг</h3><p>Мы не решаем KPI компании и не даём готовых бизнес-рецептов.</p></article>
+          <article class="card not-card"><div class="icon-dot">×</div><h3>Не психотерапия</h3><p>Травмы, кризис, депрессия и тревога — зона профильного специалиста.</p></article>
+          <article class="card not-card"><div class="icon-dot">×</div><h3>Не репетиторство</h3><p>Тренер не обязан быть профессором темы. Его дело — процесс исследования.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" style="background: var(--stone);">
+      <div class="wrap">
+        <div class="kicker">Методика v0.2</div>
+        <h2>Как устроена одна живая тренировка</h2>
+        <p class="lead">Сессия длится 60–75 минут. Это не конвейер по секундомеру: живой интерес важнее плана. Но полный цикл исследования всегда проходит шесть шагов. Нажмите шаг — откроются цель, действия и артефакт.</p>
+
+        <div class="split" style="margin-top: 24px;">
+          <figure class="framed">
+            <img src="assets/human-ai-sparring.jpg" alt="Тренер и участник сначала рисуют схему на доске, ИИ остаётся на втором плане" width="1280" height="720">
+            <figcaption class="caption">Сначала доска и своя версия. ИИ — помощник сбоку, не автор мысли.</figcaption>
+          </figure>
+          <div>
+            <div class="callout teal">
+              <strong>Главное правило ИИ.</strong> ИИ усиливает исследование и не выполняет мышление за участника. Методика не привязана к ChatGPT, Claude, Grok или любой другой модели.
+            </div>
+            <div class="callout amber" style="margin-top: 12px;">
+              <strong>Немеханический сценарий.</strong> Если вспыхнул настоящий вопрос — идём за ним. Если человек устал или механически кивает — снижаем нагрузку. Защита старой модели — нормальная реакция, не «плохое поведение».
+            </div>
+          </div>
+        </div>
+
+        <div class="steps" role="tablist" aria-label="Шесть шагов сессии" id="step-tabs"></div>
+        <div class="panel" id="step-panel" aria-live="polite"></div>
+
+        <h3 style="margin-top: 40px;">7 режимов ИИ участника</h3>
+        <p class="muted">Перед каждым запросом тренер спрашивает: «В какой роли мы сейчас зовём ИИ и зачем?» Нажмите режим.</p>
+        <div class="modes" role="tablist" aria-label="Семь режимов ИИ" id="mode-tabs"></div>
+        <div class="panel" id="mode-panel"></div>
+        <div class="callout rose" style="margin-top: 16px;">
+          <strong>Чего ИИ не имеет права делать.</strong> Выбирать тему вместо человека. Подменять «модель v0». Писать финальный вывод под ключ. Выставлять оценку интеллекта. Выдавать непроверенные факты за истину. Поддакивать без аргументов.
+        </div>
+
+        <h3 style="margin-top: 40px;">Второй контур: ИИ-ассистент тренера</h3>
+        <div class="grid-3">
+          <article class="card"><h3>Заметки</h3><p>После встречи помогает упорядочить сырые записи в карточку. Только при отдельном согласии участника.</p></article>
+          <article class="card"><h3>Карточки и портфолио</h3><p>Хранит обезличенные карточки с кодом вроде P-01 и собирает версии моделей «было → стало».</p></article>
+          <article class="card"><h3>Подготовка сопротивления</h3><p>Подбирает контрпримеры к следующей встрече и помогает сравнить артефакты 1-й и 6-й недели.</p></article>
+        </div>
+        <div class="grid-4" style="margin-top: 16px;">
+          <article class="card stone"><h3>Факт</h3><p>Цитата, действие или артефакт участника.</p></article>
+          <article class="card stone"><h3>Интерпретация ИИ</h3><p>Всегда машинная гипотеза, не истина.</p></article>
+          <article class="card stone"><h3>Гипотеза тренера</h3><p>Рабочее предположение на следующую встречу.</p></article>
+          <article class="card stone"><h3>Решение участника</h3><p>Что человек сам выбрал исследовать или считать своим выводом.</p></article>
+        </div>
+
+        <h3 style="margin-top: 40px;">5 упражнений <span class="badge amber">Гипотезы до проверки в пилоте</span></h3>
+        <p class="muted">Это не утверждённый стандарт. После пилота каждое упражнение получит вердикт: оставить, изменить или убрать.</p>
+        <div class="grid-2" id="exercises"></div>
+      </div>
+    </section>
+
+    <section id="science">
+      <div class="wrap">
+        <div class="kicker">Наука и честные границы</div>
+        <h2>Где практика работает и где она останавливается</h2>
+        <p class="lead">Наука здесь не украшение для продажи. Мы говорим только то, что можно наблюдать в работе человека, и прямо называем то, чего обещать нельзя.</p>
+
+        <div class="diagram" style="margin: 24px 0;">
+          <svg viewBox="0 0 980 420" role="img" aria-label="Лестница доказательности из четырёх уровней">
+            <rect x="40" y="30" width="900" height="70" rx="14" fill="#F0FDFA" stroke="#0F766E"/>
+            <text x="70" y="60" font-family="Inter, sans-serif" font-size="13" fill="#0F766E" font-weight="700">УРОВЕНЬ 1 · МОЖНО ГОВОРИТЬ</text>
+            <text x="70" y="84" font-family="Lora, Georgia, serif" font-size="20" fill="#1C1917">Навык в конкретной практике: вопросы, карта темы, своя модель, режим ИИ, артефакт</text>
+
+            <rect x="40" y="120" width="900" height="70" rx="14" fill="#FFFBEB" stroke="#D97706"/>
+            <text x="70" y="150" font-family="Inter, sans-serif" font-size="13" fill="#D97706" font-weight="700">УРОВЕНЬ 2 · ОСТОРОЖНО, КАК ЦЕЛЬ</text>
+            <text x="70" y="174" font-family="Lora, Georgia, serif" font-size="20" fill="#1C1917">Перенос: следующая незнакомая тема может даваться спокойнее. Это гипотеза пилота</text>
+
+            <rect x="40" y="210" width="900" height="70" rx="14" fill="#FFF1F2" stroke="#9F1239"/>
+            <text x="70" y="240" font-family="Inter, sans-serif" font-size="13" fill="#9F1239" font-weight="700">УРОВЕНЬ 3 · ЗАПРЕЩЕНО ОБЕЩАТЬ</text>
+            <text x="70" y="264" font-family="Lora, Georgia, serif" font-size="20" fill="#1C1917">Общие способности: IQ, «скорость ума», «общий интеллект»</text>
+
+            <rect x="40" y="300" width="900" height="70" rx="14" fill="#1C1917"/>
+            <text x="70" y="330" font-family="Inter, sans-serif" font-size="13" fill="#FDE68A" font-weight="700">УРОВЕНЬ 4 · КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО</text>
+            <text x="70" y="354" font-family="Lora, Georgia, serif" font-size="20" fill="#FAF8F5">Медицина: профилактика деменции, старение мозга, лечение памяти</text>
+          </svg>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="badge rose">Нельзя ссылаться как на доказательство</span>
+            <h3>ACTIVE, 20-летний итог 2026</h3>
+            <p>Эффект снижения диагнозов деменции увидели только в одной подгруппе: адаптивная тренировка скорости зрительной обработки плюс бустерные сессии. Тренировка памяти и рассуждения такого эффекта не показала.</p>
+            <p class="muted">Наша практика — осознанное исследование сложных тем, ближе к рассуждению. Заголовки СМИ здесь не доказательство.</p>
+          </article>
+          <article class="card">
+            <span class="badge rose">Юридический урок</span>
+            <h3>FTC против Lumosity, $2 млн</h3>
+            <p>В 2016 году регулятор США остановил рекламу, где игры обещали успех в учёбе и работе и защиту от возрастного снижения, деменции и болезни Альцгеймера без достаточных доказательств.</p>
+            <p class="muted">Любое обещание «защитить мозг» без клинических испытаний — научный, этический и юридический риск.</p>
+          </article>
+          <article class="card">
+            <span class="badge amber">Почему не головоломки</span>
+            <h3>Simons et al., 2016</h3>
+            <p>Программы «тренировки мозга» улучшают результат в самих заданиях. Убедительных доказательств, что это улучшает повседневную жизнь или общий интеллект, нет.</p>
+            <p class="muted">Поэтому мы практикуем живые сложные темы, а не кроссворды и мини-игры.</p>
+          </article>
+          <article class="card">
+            <span class="badge">Честное направление, не чудо</span>
+            <h3>Synapse Project, Park, 2014</h3>
+            <p>Пожилые взрослые три месяца по ~16,5 часа в неделю осваивали по-настоящему новое: фотографию, квилтинг. Эпизодическая память улучшилась по сравнению с привычным досугом.</p>
+            <p class="muted">Это не основание обещать рост IQ или профилактику деменции от одного часа в неделю.</p>
+          </article>
+        </div>
+
+        <div class="callout rose" style="margin-top: 20px;">
+          <h3>Красные флаги: когда остановить практику и направить к специалисту</h3>
+          <div class="grid-2">
+            <p><strong>Пугающее ухудшение памяти в быту.</strong> Невролог, терапевт или нейропсихолог. Тренер прямо говорит, что он не врач.</p>
+            <p><strong>Депрессия, паника, тяжёлое горе, мысли о самоповреждении.</strong> Психотерапевт, клинический психолог или психиатр. Пилот ставится на паузу.</p>
+            <p><strong>Истощение, бессонница, сильные головные боли, скачки давления.</strong> Терапевт или невролог. Нагрузку снижают сразу.</p>
+            <p><strong>ИИ как живая личность или подмена реальности.</strong> Клинический психолог или психиатр. ИИ убирают из сессий.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="market" style="background: var(--stone);">
+      <div class="wrap">
+        <div class="kicker">Рынок, аналоги и маркетинг</div>
+        <h2>Рынок не пуст. Свободная ниша — гипотеза</h2>
+        <p class="lead">Взрослые уже тратят время и деньги на шесть соседних способов поддерживать ум. Ни один проверенный аналог не собирает в одном продукте 1:1, живые незнакомые темы, сопротивление тренера, 7 режимов ИИ и портфолио артефактов. Это ещё не доказанный спрос.</p>
+
+        <div class="tabs" role="tablist" aria-label="Категории аналогов" id="market-tabs"></div>
+        <div class="grid-2" id="market-cards"></div>
+
+        <h3 style="margin-top: 40px;">Как мы это продаём: маркетинг без искажения миссии</h3>
+        <div class="grid-2">
+          <article class="card">
+            <span class="badge amber">Входная дверь</span>
+            <h3>Обезболивающее сегодня</h3>
+            <p>Человек приходит, потому что сложные темы откладываются, мышление идёт по старым шаблонам, а бесплатный ИИ даёт красивый ответ без настоящего понимания.</p>
+          </article>
+          <article class="card">
+            <span class="badge">Миссия на годы</span>
+            <h3>Живой ум в своём времени</h3>
+            <p>Остаются ради удовольствия разбираться, растущего портфолио и способности сказать: «Как интересно. Давай разберёмся». Миссию не продают как страх старости.</p>
+          </article>
+        </div>
+
+        <div class="grid-3" style="margin-top: 16px;">
+          <article class="card"><h3>Критерий аудитории</h3><p>Не паспортный возраст и не должность. Нужны живое любопытство, готовность работать со сложными идеями и готовность думать самому.</p></article>
+          <article class="card"><h3>10 проблемных интервью</h3><p>35–40 минут без продажи. Спрашиваем прошлый опыт, слушаем 80% времени, записываем точные слова человека. Комплимент идее спросом не считается.</p></article>
+          <article class="card"><h3>Стоп-сигнал</h3><p>Если 7–8 из 10 человек не видят проблемы и им хватает книг, видео и бесплатного ИИ — меняем вход на рынок, а не уговариваем набор.</p></article>
+        </div>
+
+        <h3 style="margin-top: 32px;">Ценовые гипотезы <span class="badge amber">Неподтверждённые гипотезы</span></h3>
+        <div class="grid-3">
+          <article class="card"><span class="badge stone">H-P1</span><h3>30–45 тыс. ₽</h3><p>Индивидуальный цикл 6 недель. Проверяем реальной оплатой продолжения, не фразой «да, нормально».</p></article>
+          <article class="card"><span class="badge stone">H-P2</span><h3>80–120 тыс. ₽</h3><p>Длинный трек. Смотрим только после того, как короткий формат доказал ценность.</p></article>
+          <article class="card"><span class="badge stone">H-P3</span><h3>15–25 тыс. ₽/мес</h3><p>Сопровождение после базового цикла. Предлагаем выпускникам, считаем оплаты.</p></article>
+        </div>
+        <p class="muted" style="margin-top: 12px;">Зарубежные чеки вроде Modern Elder Academy от $4 000 на наш рынок механически не переносятся. Пилотная сумма входа, если она будет, — отдельное решение автора, не готовый прайс.</p>
+      </div>
+    </section>
+
+    <section id="pilot">
+      <div class="wrap">
+        <div class="kicker">Первый пилот 1:1</div>
+        <h2>Неделя 0 и шесть недель пути</h2>
+        <p class="lead">Один формат, один критерий отбора, одно предложение: 3–5 человек, лично ведёт автор, встреча раз в неделю. Всего 7 встреч. Неделя 0 — отдельная вводная, она не считается неделей 1.</p>
+
+        <figure class="framed" style="margin: 24px 0;">
+          <img src="assets/pilot-journey.jpg" alt="Шесть островов пути пилота: от карты интересов к итоговой сборке" width="1280" height="720">
+          <figcaption class="caption">Пилот — экспедиция к ясности, не экзамен и не курс лекций.</figcaption>
+        </figure>
+
+        <div class="weeks" role="tablist" aria-label="Недели пилота" id="week-tabs"></div>
+        <div class="panel" id="week-panel"></div>
+
+        <h3 style="margin-top: 36px;">5 контуров наблюдения</h3>
+        <p class="muted">Без IQ, баллов и процентов. На выборке 3–5 человек проценты создавать иллюзию науки нельзя. Смотрим точку А на неделе 0–1 и точку Б на неделях 5–6.</p>
+        <div class="grid-2" id="contours"></div>
+
+        <h3 style="margin-top: 36px;">Когда пилот можно считать удачным для перехода к v0.3</h3>
+        <div class="grid-2">
+          <article class="card"><h3>Завершение</h3><p>Минимум 3 человека дошли до 6-й недели без системных срывов.</p></article>
+          <article class="card"><h3>Портфолио</h3><p>У завершивших есть 3–4 своих артефакта и минимум 2 пересмотра модели, которые человек объясняет без экрана.</p></article>
+          <article class="card"><h3>Добровольная практика</h3><p>Минимум 2–3 участника сами приносили источники, вопросы или доработки между встречами.</p></article>
+          <article class="card"><h3>Желание продолжать</h3><p>Минимум 2 человека конкретно называют, ради чего хотят продолжать.</p></article>
+          <article class="card"><h3>Готовность платить</h3><p>Минимум 1–2 реальные оплаты продолжения или реальные рекомендации знакомым.</p></article>
+          <article class="card"><h3>Чего пилот не докажет</h3><p>Что метод «работает для большинства», что есть эффект к 75 годам, что цена оптимальна и что методику уже можно передавать другим тренерам.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="console" style="background: var(--stone);">
+      <div class="wrap">
+        <div class="kicker">Пульт управления Тагира</div>
+        <h2>Что делать прямо сейчас</h2>
+        <p class="lead">Интервью и встречи проводит автор. Материалы готовы к ручному старту. Спрос ещё не подтверждён. Отметки ниже сохраняются в этом браузере.</p>
+
+        <div class="card" style="margin: 20px 0;">
+          <strong>Прогресс запуска</strong>
+          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+          <p class="muted" id="progress-label">Отмечено 0 из 0</p>
+        </div>
+
+        <h3>Порядок запуска</h3>
+        <div class="check-list" id="launch-list"></div>
+
+        <h3 style="margin-top: 36px;">9 решений автора перед стартом</h3>
+        <p class="muted">Эти решения может принять только Тагир. Пока сумма пилота не выбрана, её нельзя называть участникам как цену.</p>
+        <div class="check-list" id="decision-list"></div>
+
+        <div class="callout amber" style="margin-top: 20px;">
+          <strong>Юридическая рамка.</strong> Памятка и согласие — честный шаблон, не заключение юриста. Неделю 0 и карточки лучше не начинать, пока автор не решит, достаточна ли консультация. Полевые записи хранятся локально, не в публичном репозитории.
+        </div>
+
+        <h3 style="margin-top: 36px;">Документы на main</h3>
+        <div class="docs" id="docs-main"></div>
+
+        <h3 style="margin-top: 28px;">Операционный комплект запуска</h3>
+        <p class="muted">Эти файлы живут в ветке <code>cursor/pilot-launch-kit-459f</code> и в эту сборку сайта не вливались. Содержание комплекта уже собрано на этой странице.</p>
+        <div class="docs" id="docs-launch"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Личный интеллектуальный тренер · внутренний хаб автора · сборка 31 декабря 2026.</p>
+      <p>Сайт не обещает рост IQ, профилактику болезней, карьерный или финансовый результат. Цены, упражнения и «свободная ниша» остаются гипотезами до интервью и пилота.</p>
+    </div>
+  </footer>
+
+  <script>
+    const steps = [
+      {
+        title: "1. Карта интересов",
+        goal: "Найти подлинный интерес и выбрать посильную точку входа.",
+        trainer: "Слушает, что задело человека. Отделяет «надо знать» от живого любопытства. Фиксирует 2–4 входа и помогает выбрать один.",
+        person: "Называет темы, которые давно хотел понять. Выбирает вопрос и говорит, почему он сейчас живой.",
+        artifact: "Карта интересов с выделенной точкой входа на неделю.",
+        ai: "Обычно ИИ выключен. При полном ступоре — Интервьюер на 3–5 вопросов."
+      },
+      {
+        title: "2. Доска до ИИ",
+        goal: "Зафиксировать исходную модель человека до источников и нейросети.",
+        trainer: "Просит объяснить явление своими словами. Держит три колонки: знаю / предполагаю / чёрный ящик. Не читает мини-лекцию.",
+        person: "Рисует или проговаривает свою версию и формулирует 2–4 собственных вопроса.",
+        artifact: "Снимок модели v0 и авторские вопросы.",
+        ai: "ИИ выключен. Любой ранний запрос засвечивает исходную модель."
+      },
+      {
+        title: "3. Сопротивление",
+        goal: "Дать модели встретиться с местом, где она перестаёт всё объяснять.",
+        trainer: "Вводит один вызов: контрпример, другую перспективу или смену масштаба. Следит, чтобы был азарт, не защита.",
+        person: "Сталкивает свою версию с вызовом, называет трещину и уточняет вопрос.",
+        artifact: "Точка разлома на схеме v0 и вопрос версии 2.",
+        ai: "Сначала живой тренер. Оппонент — точечно, если нужен специальный контрпример."
+      },
+      {
+        title: "4. ИИ в 7 режимах",
+        goal: "Использовать ИИ как управляемого партнёра, оставляя человека ведущим.",
+        trainer: "Перед запросом спрашивает роль ИИ. Останавливает «гипноз гладкого ответа» и возвращает живой разговор.",
+        person: "Сам выбирает режим, читает критически, отделяет факты от интерпретаций, проверяет источники.",
+        artifact: "Короткий протокол: режимы, проверенные тезисы, места где ИИ упростил.",
+        ai: "Все 7 режимов по задаче момента."
+      },
+      {
+        title: "5. Свой артефакт",
+        goal: "Перевести «вроде понял» в вещь, которую можно показать и проверить.",
+        trainer: "Помогает выбрать формат на 15–20 минут. Следит, чтобы ядро сделал сам участник.",
+        person: "Собирает карту, схему, таблицу, короткий разбор, список вопросов эксперту или мини-прототип.",
+        artifact: "Интеллектуальный артефакт в портфолио.",
+        ai: "Систематизатор, Создатель по точному заданию, Проверяющий черновика. Финальный вывод ИИ не пишет."
+      },
+      {
+        title: "6. Пересмотр модели",
+        goal: "Увидеть сдвиг «было → стало» и породить следующий живой вопрос.",
+        trainer: "Возвращает к модели v0. Просит объяснить суть без экрана за 2–3 минуты. Помогает зафиксировать новый вопрос.",
+        person: "Честно называет, где ошибался. Объясняет простым языком. Решает, копать дальше или взять новую тему.",
+        artifact: "Запись «модель v0 → v1» и новый вопрос.",
+        ai: "Во время объяснения ИИ выключен. Проверяющий — только по желанию участника в конце."
+      }
+    ];
+
+    const modes = [
+      { name: "Интервьюер", does: "Задаёт проясняющие вопросы, помогает вытащить допущения и собственный интерес.", cannot: "Навязывать тему или сразу выдавать готовый ответ вместо вопросов." },
+      { name: "Объяснитель", does: "Раскладывает понятие на выбранной глубине, даёт аналогии и границы применимости.", cannot: "Заменять самостоятельный пересказ участника своими словами." },
+      { name: "Оппонент", does: "Ищет слабые места, контрпримеры, другие школы мысли и неудобные вопросы.", cannot: "Поддакивать, сглаживать противоречия или спорить без аргументов." },
+      { name: "Исследователь", does: "Собирает карту области: понятия, авторы, споры, первоисточники, открытые вопросы.", cannot: "Выдавать непроверенные факты за истину." },
+      { name: "Систематизатор", does: "Упорядочивает заметки участника, сравнивает модели, показывает пробелы.", cannot: "Придумывать выводы, которых не было у человека, под видом его мыслей." },
+      { name: "Создатель", does: "Помогает оформить черновик артефакта по заданию участника.", cannot: "Писать финальный вывод под ключ, который нельзя объяснить без шпаргалки." },
+      { name: "Проверяющий", does: "Ищет противоречия, пропущенные ограничения, логические скачки и фактические ошибки.", cannot: "Ставить оценку интеллекта или переписывать текст без объяснения сбоя." }
+    ];
+
+    const exercises = [
+      { name: "Разведка территории", time: "25–35 мин", text: "Человек входит в почти неизвестную область: сначала наивные вопросы, потом карта с ИИ-исследователем, затем своя одностраничная карта без экрана." },
+      { name: "Хороший вопрос", time: "15–20 мин", text: "Сырой вопрос проходит фильтры: можно ли ответить одним фактом, какое допущение внутри, что изменится от ответа. Затем три версии: механизм, ограничение, связь." },
+      { name: "Сломанная модель", time: "20–30 мин", text: "Человек исследует, где его уверенная модель работает и где ломается. Цель — границы применимости, не доказательство, что он неправ." },
+      { name: "Объясни без костылей", time: "10–15 мин", text: "Экран закрыт. За 3 минуты человек объясняет принцип живым языком. Так видно разницу между красивым ответом ИИ и реальным пониманием." },
+      { name: "Создай артефакт", time: "20–30 мин", text: "Сначала авторский скелет из 3–5 блоков, потом ИИ как подмастерье. Результат кладётся в портфолио с пометкой, что человек понял сам." }
+    ];
+
+    const analogs = [
+      { cat: "brain", name: "BrainHQ", price: "Подписка Personal / Family / Gift, сумма на оформлении", link: "https://support.brainhq.com/hc/en-us/articles/115002061823-Which-subscription-plan-is-right-for-me", what: "Адаптивные цифровые упражнения: скорость, внимание, память. Ведёт алгоритм.", diff: "Игры на функции без живого тренера, сложных тем и своих артефактов." },
+      { cat: "brain", name: "Lumosity", price: "Подписка, сумма зависит от плана и валюты", link: "https://help.lumosity.com/hc/en-us/articles/202171930-What-is-the-cost-of-a-Lumosity-subscription", what: "Короткие когнитивные игры и индекс LPI.", diff: "Антипример маркетинга: кейс FTC 2016 года." },
+      { cat: "brain", name: "Pacific Brain Health Center", price: "Публичный прайс не раскрыт", link: "https://www.pacificneuroscienceinstitute.org/centers-programs/brain-wellness-lifestyle/lifestyle-coaching/", what: "Lifestyle-коучинг здоровья мозга: сон, стресс, спорт, питание. Пакеты 6 или 12 сессий.", diff: "Медицинский контекст образа жизни, не исследование идей." },
+      { cat: "brain", name: "Amen University", price: "$2,999 на странице сертификации", link: "https://www.amenuniversity.com/pages/coaching-elite-brain-health-certification", what: "Обучение коучей по здоровью мозга.", diff: "Продажа сертификации и велнес-протоколов. Нам рано учить других." },
+      { cat: "philo", name: "APPA", price: "Ставку сессии ставит практик; сертификация публикуется отдельно", link: "https://appa.edu/about/", what: "Философское консультирование 1:1 и подготовка практиков.", diff: "Глубокий диалог о дилеммах, без регулярного входа в разные современные области и 7 режимов ИИ." },
+      { cat: "think", name: "Time to Think", price: "Foundation Course £690 + VAT у аккредитованного провайдера", link: "https://theplacetothink.com/learning/", what: "Среда, где человека не перебивают и он додумывает мысль сам.", diff: "Партнёр почти не вводит сопротивление, внешние области, ИИ и артефакт." },
+      { cat: "learn", name: "OLLI", price: "Пример Питтсбурга: $50/год + обучение от $150–$300", link: "https://www.olli.pitt.edu/membership-benefits/fees", what: "Университетские курсы и лекции для взрослых 50+.", diff: "Групповое потребление знаний без 1:1 и обязательного пересмотра моделей." },
+      { cat: "learn", name: "U3A", price: "Невысокий местный годовой взнос, единой цены нет", link: "https://www.u3a.org.uk/join", what: "Кружки, которые ведут сами участники.", diff: "Волонтёрский досуг без профессионального тренера и трека с ИИ." },
+      { cat: "learn", name: "GetSetUp", price: "Для участника большинство занятий бесплатны через B2G/B2B", link: "https://www.getsetup.io/", what: "Живые онлайн-классы 50+: цифра, здоровье, общение.", diff: "Массовая социализация. Важный урок: сегмент 65+ часто плохо платит B2C за «общее развитие»." },
+      { cat: "learn", name: "Interintellect", price: "Community Tier от $22/мес", link: "https://interintellect.com/join", what: "Интеллектуальные салоны и сообщество.", diff: "Групповой разговор без личной траектории, 7 режимов ИИ и портфолио." },
+      { cat: "learn", name: "Ness Labs", price: "Membership $49/год; Fellowship $249/год", link: "https://nesslabs.com/membership", what: "Сообщество любопытных умов и маленьких экспериментов.", diff: "Недорогое самообучение, не интенсивная практика 1:1 с тренером." },
+      { cat: "midlife", name: "Modern Elder Academy", price: "5-дневные воркшопы от $4,000 до $5,000; длинные до $20,000", link: "https://www.meawisdom.com/workshop-schedule/", what: "Очные ретриты про середину и вторую половину жизни.", diff: "Разовый смысловой ретрит, не еженедельная интеллектуальная практика." },
+      { cat: "pkm", name: "Forte Labs", price: "Точная цена когорты AI Second Brain на 31.12.2026 не подтверждена", link: "https://www.buildingasecondbrain.com/", what: "Система заметок, курсы и когорты про второй мозг и ИИ.", diff: "Фокус на хранении и продуктивности, не на входе в незнакомое и пересмотре моделей." }
+    ];
+
+    const weeks = [
+      { id: "0", title: "Неделя 0", focus: "Вводная встреча", artifact: "Карта интересов v0, модель v0, календарь недель 1–6, три раздельных согласия.", question: "Когда в последний раз вы с азартом разбирались в совершенно новом?", detail: "60–75 минут. Сверяем рамку и границы, собираем точку А без тестов. Неделя 0 не входит в шесть основных недель." },
+      { id: "1", title: "Неделя 1", focus: "Вход в незнакомую территорию", artifact: "Одностраничная карта области и 3–5 авторских вопросов.", question: "Что из карты недели 0 до сих пор живо, а что уже остыло?", detail: "Упражнение-гипотеза «Разведка территории». Этапы 1 → 2 → 4. ИИ на входе выключен." },
+      { id: "2", title: "Неделя 2", focus: "Углубление вопроса и первое сопротивление", artifact: "Вопрос в трёх версиях и первая точка разлома модели.", question: "Какой из вопросов прошлой недели до сих пор не отпускает?", detail: "Упражнение-гипотеза «Хороший вопрос». Этапы 2 → 3 → 4." },
+      { id: "3", title: "Неделя 3", focus: "Сломанная модель", artifact: "Схема «модель v0 → модель v1» с границами применимости.", question: "В каком утверждении по этой теме вы сейчас достаточно уверены?", detail: "Упражнение-гипотеза «Сломанная модель». Этапы 3 → 4 → 6. Сначала живой тренер, затем при необходимости Оппонент." },
+      { id: "4", title: "Неделя 4", focus: "Сборка собственного артефакта", artifact: "Первый полноценный объект портфолио с пометкой, что сделал человек и где помогал ИИ.", question: "Что из уже сделанного хочется довести до формы, которую не стыдно открыть через месяц?", detail: "Упражнение-гипотеза «Создай артефакт». Этапы 4 → 5. Скелет пишется до чата." },
+      { id: "5", title: "Неделя 5", focus: "Присвоение смысла", artifact: "След устного объяснения без экрана и новый виток темы или аккуратный второй вход.", question: "Если закрыть экран, что вы сейчас действительно можете объяснить?", detail: "Упражнение-гипотеза «Объясни без костылей». Этапы 5 → 6. Во время объяснения ИИ выключен." },
+      { id: "6", title: "Неделя 6", focus: "Итоговая сборка", artifact: "Портфолио, карта изменения способа разбираться и план на 30 дней.", question: "Что из этих недель вы сами считаете своим, а что так и осталось чужим текстом?", detail: "Итоговая ревизия внутри недели 6, не восьмая встреча. Продолжение и оплата обсуждаются отдельно и только как конкретное предложение." }
+    ];
+
+    const contours = [
+      { name: "Вход в незнакомую область", a: "Как человек подступает к новой теме на старте.", b: "Как спокойно строит карту на неделях 4–6.", proof: "Карта недели 1 и карта недели 5: меньше растерянности, яснее структура." },
+      { name: "Качество своих вопросов", a: "Точные цитаты первых вопросов до ИИ.", b: "Коллекция вопросов из портфолио.", proof: "Сдвиг от «что такое X?» к вопросам о механизме, ограничении и связи." },
+      { name: "Пересмотр исходной модели", a: "Снимок модели v0 и реакция на первый контрпример.", b: "Минимум две пары «v0 → разлом → v1».", proof: "Человек сам называет, где исходная версия не работала." },
+      { name: "Субъектность рядом с ИИ", a: "Как пишет запросы и реагирует на гладкий ответ.", b: "Протоколы недель 3–6 и объяснение без костылей.", proof: "Сам выбирает режим, спорит, проверяет и объясняет без экрана." },
+      { name: "Самостоятельное продолжение", a: "Как человек разбирался в новом последние полгода.", b: "Добровольные шаги между встречами и план на 30 дней.", proof: "Сам принёс источник, вопрос или доработку, потому что стало интересно." }
+    ];
+
+    const launchItems = [
+      "Прочитать карту запуска и заключение о готовности.",
+      "Решить, где локально хранятся полевые записи, и не класть их в публичный репозиторий.",
+      "Отдать памятку и согласие на юридическую проверку. До ответа не объявлять процедуру закрытой.",
+      "Решить оплату первого пилота: без суммы, депозит или конкретная пилотная гипотеза.",
+      "Составить список людей для 10 интервью по четырём группам, включая самостоятельных читателей и пользователей ИИ.",
+      "Провести первое интервью по готовому приглашению, гайду и карточке.",
+      "Провести остальные интервью без питча в первые 35–40 минут.",
+      "Разобрать 10 карточек и записать go / no-go. Десять разговоров сами по себе спрос не доказывают.",
+      "Если набор разрешён сигналами, отдельно пригласить подходящих людей и провести 20-минутный скрининг.",
+      "Провести неделю 0 только после памятки и трёх раздельных согласий.",
+      "Вести недели 1–6 по листам сессий, карточке тренера и обезличенному журналу.",
+      "На неделе 6 провести итоговую ревизию и только затем конкретный тест продолжения и оплаты.",
+      "Записать решения в журнал гипотез. Статусы менять только по полевым фактам."
+    ];
+
+    const decisions = [
+      "Проводить ли первый пилот без оплаты, с депозитом или с пилотной суммой. Если сумма нужна — какая именно.",
+      "Для каких мест пилота оплата уместна, а какие оставить бесплатными ради первой проверки метода.",
+      "Кто проверит памятку и согласие с юристом, и можно ли до этой проверки начинать неделю 0.",
+      "Где локально хранить реальные карточки, контакты и подписанные согласия.",
+      "Какой ИИ-ассистент допустим для заметок тренера и как отключается обучение модели на этих данных.",
+      "Онлайн, очно или смешанно пройдут первые встречи.",
+      "Какие каналы ручного набора автор реально готов использовать: личный круг, TOP-1 Academy, точечные знакомые.",
+      "Нужно ли уже сейчас короткое публичное описание практики, или до конца 10 интервью достаточно личных сообщений.",
+      "Готов ли автор сам вести все 3–5 человек параллельно и сколько недель календаря на это выделить."
+    ];
+
+    const docsMain = [
+      ["README.md", "Точка входа в репозиторий", "https://github.com/tagir751/trener/blob/main/README.md"],
+      ["AGENTS.md", "Правила для ИИ-агентов", "https://github.com/tagir751/trener/blob/main/AGENTS.md"],
+      ["V02_DECISIONS.md", "Что сохранили, уточнили и заморозили", "https://github.com/tagir751/trener/blob/main/v0.2/V02_DECISIONS.md"],
+      ["V02_CONCEPT.md", "Миссия, продукт, вход и границы", "https://github.com/tagir751/trener/blob/main/v0.2/V02_CONCEPT.md"],
+      ["V02_METHOD.md", "6 шагов сессии и 5 упражнений", "https://github.com/tagir751/trener/blob/main/v0.2/V02_METHOD.md"],
+      ["V02_PILOT_PROTOCOL.md", "Протокол пилота", "https://github.com/tagir751/trener/blob/main/v0.2/V02_PILOT_PROTOCOL.md"],
+      ["V02_INTERVIEWS.md", "Гайд 10 проблемных интервью", "https://github.com/tagir751/trener/blob/main/v0.2/V02_INTERVIEWS.md"],
+      ["V02_MARKET_MAP.md", "13 аналогов по первичным источникам", "https://github.com/tagir751/trener/blob/main/v0.2/V02_MARKET_MAP.md"],
+      ["V02_EVIDENCE_REGISTER.md", "Наука, запреты и красные флаги", "https://github.com/tagir751/trener/blob/main/v0.2/V02_EVIDENCE_REGISTER.md"],
+      ["V02_HYPOTHESES.md", "Контуры, цены, критерии пилота", "https://github.com/tagir751/trener/blob/main/v0.2/V02_HYPOTHESES.md"],
+      ["v0.1 research", "Архивный разбор исходной концепции", "https://github.com/tagir751/trener/blob/main/v0.1/v0.1_research_2026-12-31.md"]
+    ];
+
+    const docsLaunch = [
+      ["launch/README.md", "Порядок запуска", "https://github.com/tagir751/trener/blob/cursor/pilot-launch-kit-459f/v0.2/launch/README.md"],
+      ["LAUNCH_READINESS_REVIEW.md", "Готовность и 9 решений автора", "https://github.com/tagir751/trener/blob/cursor/pilot-launch-kit-459f/v0.2/launch/LAUNCH_READINESS_REVIEW.md"],
+      ["SESSION_RUNSHEETS.md", "Листы недель 1–6", "https://github.com/tagir751/trener/blob/cursor/pilot-launch-kit-459f/v0.2/launch/SESSION_RUNSHEETS.md"],
+      ["RECRUITMENT_AND_SCREENING.md", "Приглашения, скрининг, оплата", "https://github.com/tagir751/trener/blob/cursor/pilot-launch-kit-459f/v0.2/launch/RECRUITMENT_AND_SCREENING.md"],
+      ["PARTICIPANT_ONBOARDING.md", "Памятка и три согласия", "https://github.com/tagir751/trener/blob/cursor/pilot-launch-kit-459f/v0.2/launch/PARTICIPANT_ONBOARDING.md"],
+      ["INTERVIEW_LOG_TEMPLATE.md", "Карточка интервью", "https://github.com/tagir751/trener/blob/cursor/pilot-launch-kit-459f/v0.2/launch/INTERVIEW_LOG_TEMPLATE.md"],
+      ["PILOT_TRACKER_TEMPLATE.md", "Обезличенный журнал P-01…P-05", "https://github.com/tagir751/trener/blob/cursor/pilot-launch-kit-459f/v0.2/launch/PILOT_TRACKER_TEMPLATE.md"]
+    ];
+
+    function el(html) {
+      const t = document.createElement("template");
+      t.innerHTML = html.trim();
+      return t.content.firstElementChild;
+    }
+
+    function bindTabs(container, items, render, selectedClassTarget) {
+      container.innerHTML = "";
+      items.forEach((item, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = selectedClassTarget;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+        btn.innerHTML = item.label;
+        btn.addEventListener("click", () => {
+          [...container.children].forEach((c) => c.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          render(i);
+        });
+        container.appendChild(btn);
+      });
+      render(0);
+    }
+
+    bindTabs(
+      document.getElementById("step-tabs"),
+      steps.map((s) => ({ label: s.title })),
+      (i) => {
+        const s = steps[i];
+        document.getElementById("step-panel").innerHTML =
+          "<h3>" + s.title + "</h3><div class='panel-grid'>" +
+          "<div class='mini'><h4>Цель</h4><p>" + s.goal + "</p></div>" +
+          "<div class='mini'><h4>ИИ на этом шаге</h4><p>" + s.ai + "</p></div>" +
+          "<div class='mini'><h4>Тренер</h4><p>" + s.trainer + "</p></div>" +
+          "<div class='mini'><h4>Участник</h4><p>" + s.person + "</p></div>" +
+          "</div><div class='mini' style='margin-top:12px'><h4>Артефакт</h4><p>" + s.artifact + "</p></div>";
+      },
+      "step-btn"
+    );
+
+    bindTabs(
+      document.getElementById("mode-tabs"),
+      modes.map((m) => ({ label: m.name })),
+      (i) => {
+        const m = modes[i];
+        document.getElementById("mode-panel").innerHTML =
+          "<h3>Режим «" + m.name + "»</h3><div class='panel-grid'>" +
+          "<div class='mini'><h4>Что делает ИИ</h4><p>" + m.does + "</p></div>" +
+          "<div class='mini'><h4>Чего делать нельзя</h4><p>" + m.cannot + "</p></div></div>";
+      },
+      "mode-btn"
+    );
+
+    const exRoot = document.getElementById("exercises");
+    exercises.forEach((ex) => {
+      exRoot.appendChild(el(
+        "<article class='card'><span class='badge amber'>Гипотеза до проверки в пилоте</span><h3>" +
+        ex.name + "</h3><p class='muted'>" + ex.time + "</p><p>" + ex.text + "</p></article>"
+      ));
+    });
+
+    const cats = [
+      ["all", "Все 13"],
+      ["brain", "Тренажёры и brain health"],
+      ["philo", "Философский спарринг"],
+      ["think", "Среда мышления"],
+      ["learn", "Lifelong learning"],
+      ["midlife", "Середина жизни"],
+      ["pkm", "Второй мозг и ИИ"]
+    ];
+    const marketTabs = document.getElementById("market-tabs");
+    const marketCards = document.getElementById("market-cards");
+    analogs.forEach((a) => {
+      marketCards.appendChild(el(
+        "<article class='card analog-card show' data-cat='" + a.cat + "'>" +
+        "<h3>" + a.name + "</h3><p class='price'>" + a.price + "</p>" +
+        "<p>" + a.what + "</p><p class='muted'><strong>Отличие:</strong> " + a.diff + "</p>" +
+        "<p><a href='" + a.link + "' target='_blank' rel='noopener'>Первичный источник</a></p></article>"
+      ));
+    });
+    cats.forEach((c, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tab";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+      btn.textContent = c[1];
+      btn.addEventListener("click", () => {
+        [...marketTabs.children].forEach((x) => x.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        [...marketCards.children].forEach((card) => {
+          card.classList.toggle("show", c[0] === "all" || card.dataset.cat === c[0]);
+        });
+      });
+      marketTabs.appendChild(btn);
+    });
+
+    bindTabs(
+      document.getElementById("week-tabs"),
+      weeks.map((w) => ({ label: "<strong>" + w.title + "</strong>" + w.focus })),
+      (i) => {
+        const w = weeks[i];
+        document.getElementById("week-panel").innerHTML =
+          "<h3>" + w.title + ". " + w.focus + "</h3><div class='panel-grid'>" +
+          "<div class='mini'><h4>Артефакт</h4><p>" + w.artifact + "</p></div>" +
+          "<div class='mini'><h4>Ключевой вопрос</h4><p>" + w.question + "</p></div>" +
+          "</div><p style='margin-top:12px'>" + w.detail + "</p>";
+      },
+      "week-btn"
+    );
+
+    const cRoot = document.getElementById("contours");
+    contours.forEach((c, i) => {
+      cRoot.appendChild(el(
+        "<article class='card'><div class='icon-dot'>" + (i + 1) + "</div><h3>" + c.name +
+        "</h3><p><strong>Точка А.</strong> " + c.a + "</p><p><strong>Точка Б.</strong> " + c.b +
+        "</p><p class='muted'><strong>Сдвиг виден так:</strong> " + c.proof + "</p></article>"
+      ));
+    });
+
+    const STORE = "trener-hub-checklist-v1";
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORE) || "{}"); }
+      catch (e) { return {}; }
+    }
+    function saveState(state) {
+      localStorage.setItem(STORE, JSON.stringify(state));
+    }
+    function renderChecks(rootId, items, prefix) {
+      const root = document.getElementById(rootId);
+      const state = loadState();
+      root.innerHTML = "";
+      items.forEach((text, i) => {
+        const id = prefix + i;
+        const checked = !!state[id];
+        const row = el(
+          "<label class='check-item" + (checked ? " done" : "") + "'>" +
+          "<input type='checkbox' " + (checked ? "checked" : "") + " data-id='" + id + "'>" +
+          "<span>" + text + "</span></label>"
+        );
+        row.querySelector("input").addEventListener("change", (ev) => {
+          const next = loadState();
+          next[id] = ev.target.checked;
+          saveState(next);
+          row.classList.toggle("done", ev.target.checked);
+          updateProgress();
+        });
+        root.appendChild(row);
+      });
+    }
+    function updateProgress() {
+      const boxes = [...document.querySelectorAll("#launch-list input, #decision-list input")];
+      const done = boxes.filter((b) => b.checked).length;
+      const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+      document.getElementById("progress-bar").style.width = pct + "%";
+      document.getElementById("progress-label").textContent = "Отмечено " + done + " из " + boxes.length;
+    }
+    renderChecks("launch-list", launchItems, "launch-");
+    renderChecks("decision-list", decisions, "decision-");
+    updateProgress();
+
+    function fillDocs(rootId, rows) {
+      const root = document.getElementById(rootId);
+      rows.forEach((r) => {
+        root.appendChild(el(
+          "<a class='doc-link' href='" + r[2] + "' target='_blank' rel='noopener'><strong>" +
+          r[0] + "</strong><span>" + r[1] + "</span></a>"
+        ));
+      });
+    }
+    fillDocs("docs-main", docsMain);
+    fillDocs("docs-launch", docsLaunch);
+
+    const menuBtn = document.querySelector(".menu-btn");
+    const navLinks = document.getElementById("nav-links");
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", (ev) => {
+        const id = a.getAttribute("href");
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        if (id && id.startsWith("#")) {
+          const target = document.querySelector(id);
+          if (target) {
+            ev.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+            history.replaceState(null, "", id);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
